@@ -15,7 +15,7 @@ from core.db import init_database, close_database
 from middleware.error_handler import error_handler_middleware
 from middleware.logging import logging_middleware
 from modules.echo.router import router as echo_router
-
+from modules.telethon.routers import router as tg_router
 # Loglashni sozlash
 setup_logging()
 
@@ -65,7 +65,8 @@ app.add_middleware(
 )
 
 # Routerlarni ulash
-app.include_router(echo_router, prefix="/api/echo", tags=["echo"])
+app.include_router(tg_router, prefix="/api/tg", tags=["tg"])
+
 
 
 @app.get("/health")

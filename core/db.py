@@ -13,7 +13,7 @@ from sqlalchemy.dialects.postgresql import UUID
 from loguru import logger
 import uuid
 import asyncio
-
+from sqlalchemy.ext.asyncio import AsyncSession
 from core.settings import settings
 
 # Ma'lumotlar bazasi dvigatelini yaratish
@@ -36,6 +36,9 @@ SessionLocal = sessionmaker(
 # Modellar uchun asosiy klass
 Base = declarative_base()
 
+async def get_db() -> AsyncSession:
+    async with SessionLocal() as session:
+        yield session
 
 class GUID(TypeDecorator):
     """UUID uchun maxsus ma'lumotlar turi"""

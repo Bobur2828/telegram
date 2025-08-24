@@ -2,6 +2,8 @@ from typing import List, Optional
 from pydantic_settings import BaseSettings
 from pydantic import computed_field
 
+API_ID = '28720483'
+API_HASH = 'f561c322854a0f004aa793748a52b339' 
 
 class Settings(BaseSettings):
     """Ilova sozlamalari"""
